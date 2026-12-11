@@ -43,7 +43,8 @@ $query = "
         v.potenza,
         v.peso,
         i.descrizione,
-        i.prezzo_giornaliero AS importo
+        i.prezzo_giornaliero AS importo,
+        i.id_utente AS id_proprietario
     FROM inserzione i
     JOIN veicolo v ON v.id_inserzione = i.id_inserzione
 ";
@@ -144,7 +145,13 @@ $inserzioni = $stmt->fetchAll(PDO::FETCH_ASSOC);
                 <td><?= number_format($i['importo'], 2) ?> €</td>
                 <td><?= htmlspecialchars($i['descrizione']) ?></td>
                 <td><a href="rent_vehicle.php?inserzione_id=<?= urlencode($i['inserzione_id']) ?>">Noleggia</a></td>
-                <td><a href="manutenzione.php?targa=<?= urlencode($i['targa']) ?>">Manutenzione</a></td>
+                <td>
+                    <?php if ((int) $i['id_proprietario'] === (int) $_SESSION['user_id']): ?>
+                        <a href="manutenzione.php?targa=<?= urlencode($i['targa']) ?>">Manutenzione</a>
+                    <?php else: ?>
+                        &ndash;
+                    <?php endif; ?>
+                </td>
             </tr>
             <?php endforeach; ?>
         <?php else: ?>

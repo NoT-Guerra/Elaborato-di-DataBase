@@ -1,0 +1,35 @@
+/* Shared base styles. Each page adds its own rules in a <style> block. */
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.5;
+    color: #222;
+    background: #f5f6f8;
+    margin: 0;
+}
+
+a { color: #007bff; }
+a:hover { text-decoration: underline; }
+
+table { border-collapse: collapse; }
+
+input, select, textarea, button { font: inherit; }
+
+.error { color: #c0392b; }
+.success { color: #1e8449; }
+
+.back-link {
+    display: inline-block;
+    margin-top: 16px;
+}
+
+.button-link {
+    display: inline-block;
+    padding: 8px 14px;
+    border-radius: 6px;
+    background: #1e90ff;
+    color: #fff;
+    text-decoration: none;
+}
+.button-link:hover { background: #005bb5; text-decoration: none; }

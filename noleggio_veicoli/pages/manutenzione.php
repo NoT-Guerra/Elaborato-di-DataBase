@@ -2,6 +2,7 @@
 require_once '../includes/db.php';
 require_once '../includes/functions.php';
 check_logged_in();
+verify_csrf();
 
 if (empty($_GET['targa'])) {
     die("Targa veicolo non specificata.");
@@ -10,12 +11,23 @@ if (empty($_GET['targa'])) {
 $targa = $_GET['targa'];
 
 // Recupera dati veicolo con la targa
-$stmt = $pdo->prepare("SELECT * FROM veicolo WHERE targa = ?");
+$stmt = $pdo->prepare("
+    SELECT v.*, i.id_utente AS id_proprietario
+    FROM veicolo v
+    LEFT JOIN inserzione i ON v.id_inserzione = i.id_inserzione
+    WHERE v.targa = ?
+");
 $stmt->execute([$targa]);
 $veicolo = $stmt->fetch(PDO::FETCH_ASSOC);
 
 if (!$veicolo) {
     die("Veicolo non trovato.");
+}
+
+// Only the owner of the vehicle can see and add its maintenance records.
+if ((int) $veicolo['id_proprietario'] !== (int) $_SESSION['user_id']) {
+    http_response_code(403);
+    die("Puoi gestire la manutenzione solo dei tuoi veicoli.");
 }
 
 // Gestione form POST per inserire manutenzione
@@ -74,6 +86,7 @@ $manutenzioni = $stmt->fetchAll(PDO::FETCH_ASSOC);
     <?php endif; ?>
 
     <form method="POST" action="">
+        <?= csrf_field() ?>
         <label for="data">Data intervento:</label>
         <input type="date" id="data" name="data" required />
 

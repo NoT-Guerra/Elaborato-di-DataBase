@@ -2,6 +2,7 @@
 require_once '../includes/db.php';
 require_once '../includes/functions.php';
 check_logged_in();
+verify_csrf();
 
 $error = '';
 
@@ -24,7 +25,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $error = "Il CAP deve essere composto da 5 cifre.";
         } else {
             try {
-                $stmt = $pdo->prepare("INSERT INTO INDIRIZZO (via, cap, citta, provincia, nazione, id_utente) VALUES (?, ?, ?, ?, ?, ?)");
+                $stmt = $pdo->prepare("INSERT INTO indirizzo (via, cap, citta, provincia, nazione, id_utente) VALUES (?, ?, ?, ?, ?, ?)");
                 $stmt->execute([$via, $cap, $citta, $provincia, $nazione, $_SESSION['user_id']]);
 
                 header('Location: profile.php');
@@ -117,6 +118,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <?php endif; ?>
 
     <form method="POST" novalidate>
+        <?= csrf_field() ?>
         <label>
             Indirizzo:
             <input type="text" name="indirizzo" required value="<?= htmlspecialchars($via) ?>" />

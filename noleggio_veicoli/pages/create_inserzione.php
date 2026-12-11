@@ -2,6 +2,7 @@
 require_once '../includes/db.php';
 require_once '../includes/functions.php';
 check_logged_in();
+verify_csrf();
 
 $error = '';
 $success = '';
@@ -234,6 +235,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && !$error) {
 <?php if ($success) echo "<p class='success'>" . htmlspecialchars($success) . "</p>"; ?>
 
 <form method="POST" autocomplete="off">
+        <?= csrf_field() ?>
     <h2>Dettagli Veicolo</h2>
     <label>Marca:
         <input type="text" name="marca" required value="<?= isset($_POST['marca']) ? htmlspecialchars($_POST['marca']) : '' ?>">
