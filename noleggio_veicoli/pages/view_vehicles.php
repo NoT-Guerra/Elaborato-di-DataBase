@@ -96,6 +96,7 @@ $inserzioni = $stmt->fetchAll(PDO::FETCH_ASSOC);
             cursor: pointer;
         }
     </style>
+    <link rel="stylesheet" href="../assets/animations.css" />
 </head>
 <body>
 <h1>Veicoli disponibili</h1>
@@ -124,8 +125,8 @@ $inserzioni = $stmt->fetchAll(PDO::FETCH_ASSOC);
             <th>Neopatentati</th>
             <th>Prezzo Giornaliero</th>
             <th>Descrizione</th>
-            <th>Azioni</th>
-            <th>Manutenzione</th>
+            <th data-nosort>Azioni</th>
+            <th data-nosort>Manutenzione</th>
         </tr>
     </thead>
     <tbody>
@@ -161,5 +162,9 @@ $inserzioni = $stmt->fetchAll(PDO::FETCH_ASSOC);
 </table>
 
 <a href="../index.php">&larr; Torna alla pagina dettaglio</a>
+<script src="../assets/animations.js"></script>
+<script>
+    document.querySelectorAll('table').forEach(Anim.sortableTable);
+</script>
 </body>
 </html>
