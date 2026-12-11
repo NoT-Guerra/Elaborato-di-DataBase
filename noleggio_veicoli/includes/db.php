@@ -1,8 +1,10 @@
 <?php
-$host = 'localhost';       
-$dbname = 'noleggio_veicoli';
-$user = 'root';            
-$pass = '';                // XAMPP default: root with an empty password                
+// Database connection. The values can be set with environment variables
+// (Docker Compose does this); otherwise the XAMPP defaults are used.
+$host = getenv('DB_HOST') ?: 'localhost';
+$dbname = getenv('DB_NAME') ?: 'noleggio_veicoli';
+$user = getenv('DB_USER') ?: 'root';
+$pass = getenv('DB_PASSWORD') !== false ? getenv('DB_PASSWORD') : '';  // XAMPP default: empty password
 
 try {
     $pdo = new PDO("mysql:host=$host;dbname=$dbname;charset=utf8", $user, $pass);
