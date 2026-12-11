@@ -102,6 +102,7 @@ function mostraStatistiche($pdo, $titolo, $query) {
             }
         }
     </style>
+    <link rel="stylesheet" href="../assets/animations.css" />
 </head>
 <body>
 
@@ -255,5 +256,10 @@ mostraStatistiche($pdo, "Veicoli presenti in inserzioni ma mai noleggiati", "
     <a href="../index.php" style="text-decoration: none; color: #007BFF;">&larr; Torna alla Home</a>
 </p>
 
+<script src="../assets/animations.js"></script>
+<script>
+    document.querySelectorAll('.statistica table').forEach(Anim.sortableTable);
+    Anim.countUpOnView('.statistica td');
+</script>
 </body>
 </html>

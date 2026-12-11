@@ -33,6 +33,7 @@ $inserzioni = $stmt->fetchAll(PDO::FETCH_ASSOC);
     <meta charset="UTF-8">
     <title>Home - Noleggio Veicoli</title>
     <link rel="stylesheet" href="assets/styles.css">
+    <link rel="stylesheet" href="assets/animations.css">
     <style>
         body {
             margin: 0;
@@ -158,13 +159,17 @@ $inserzioni = $stmt->fetchAll(PDO::FETCH_ASSOC);
         <div class="inserzione-card">
             <h3><?= htmlspecialchars($ins['descrizione']) ?></h3>
             <p><?= htmlspecialchars($ins['marca']) ?> <?= htmlspecialchars($ins['modello']) ?> (<?= (int)$ins['anno'] ?>)</p>
-            <p>Carburante: <?= htmlspecialchars($ins['carburante']) ?></p>
-            <a href="pages/rent_vehicle.php?inserzione_id=<?= $ins['id_inserzione'] ?>">Noleggia ora</a>
+            <div class="card-more"><div>
+                <p>Carburante: <?= htmlspecialchars($ins['carburante']) ?></p>
+                <a class="button-link" href="pages/rent_vehicle.php?inserzione_id=<?= $ins['id_inserzione'] ?>">Noleggia ora</a>
+            </div></div>
         </div>
     <?php endforeach; ?>
 <?php else: ?>
     <p>Nessuna inserzione disponibile al momento.</p>
 <?php endif; ?>
 
+<script src="assets/animations.js"></script>
+<script>Anim.expandingCards('.inserzione-card');</script>
 </body>
 </html>
