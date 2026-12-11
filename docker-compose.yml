@@ -1,0 +1,37 @@
+# Runs the rental site with Apache + PHP and MariaDB.
+#   docker compose up --build
+# then open http://localhost:8080
+services:
+  db:
+    image: mariadb:11.4
+    environment:
+      MARIADB_ROOT_PASSWORD: root
+      MARIADB_USER: noleggio
+      MARIADB_PASSWORD: noleggio
+    volumes:
+      - db-data:/var/lib/mysql
+      # Run once, on the first start: schema, sample data, then the user's grants
+      - "./noleggio_veicoli/query sql per importare il database/noleggio_veicoli.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro"
+      - "./noleggio_veicoli/query sql per importare il database/noleggio_veicoli_insert_adattato.sql:/docker-entrypoint-initdb.d/02-data.sql:ro"
+      - ./docker/grants.sql:/docker-entrypoint-initdb.d/03-grants.sql:ro
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  web:
+    build: .
+    ports:
+      - "8080:80"
+    environment:
+      DB_HOST: db
+      DB_USER: noleggio
+      DB_PASSWORD: noleggio
+      DB_NAME: noleggio_veicoli
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  db-data:

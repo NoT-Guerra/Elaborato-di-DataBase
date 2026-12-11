@@ -1,0 +1,50 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.3"
+      - name: PHP syntax check
+        run: find . -name '*.php' -not -path './.git/*' -print0 | xargs -0 -n1 php -l
+
+  docker:
+    runs-on: ubuntu-latest
+    needs: lint
+    steps:
+      - uses: actions/checkout@v4
+      - name: Start the stack
+        run: docker compose up -d --build
+      - name: Wait for the site
+        run: |
+          for i in $(seq 1 60); do
+            if curl -fsS http://localhost:8080/noleggio_veicoli/index.php > /dev/null; then exit 0; fi
+            sleep 2
+          done
+          docker compose logs
+          exit 1
+      - name: Smoke test (login and every page, on case-sensitive MariaDB)
+        run: |
+          B=http://localhost:8080/noleggio_veicoli
+          TOKEN=$(curl -s -c jar -b jar $B/pages/login.php | grep -o 'name="csrf_token" value="[a-f0-9]*"' | cut -d'"' -f4)
+          curl -s -c jar -b jar -o /dev/null -w '%{redirect_url}' \
+            --data-urlencode "csrf_token=$TOKEN" -d 'email=mario.rossi@email.it&password=pwd1' \
+            $B/pages/login.php | grep -q 'index.php'
+          for page in index.php pages/profile.php pages/view_vehicles.php pages/storico_noleggi.php \
+                      pages/recensioni.php pages/stats.php pages/Manage_sinistri.php; do
+            body=$(curl -fsS -b jar "$B/$page")
+            if echo "$body" | grep -qiE "fatal error|errore sql|doesn't exist"; then
+              echo "Error on $page"; exit 1
+            fi
+          done
+      - name: Logs
+        if: always()
+        run: docker compose logs
