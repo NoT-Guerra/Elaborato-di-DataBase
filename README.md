@@ -33,9 +33,22 @@ The focus of the project is the **relational database**: a 19-table MySQL schema
 
 ## Database schema
 
+![E/R diagram](docs/er-diagram.png)
+
+The diagram is generated from the SQL schema; its Mermaid source is in [`docs/er-diagram.mmd`](docs/er-diagram.mmd).
+
+
 `utente`, `cliente`, `proprietario`, `indirizzo`, `localita`, `inserzione`, `categoria_veicolo`, `veicolo`, `accessorio`, `accessori_inclusi`, `accessori_extra`, `periodo`, `tariffario`, `luogo`, `noleggio`, `pagamento`, `recensione`, `sinistro`, `manutenzione`.
 
 Table names are lowercase everywhere, so the project also runs on MySQL for Linux, where table names are case-sensitive.
+
+## Screenshots
+
+| Vehicle search (new-driver check) | Claims |
+|---|---|
+| ![Vehicle list](docs/screenshots/vehicles.png) | ![Claims](docs/screenshots/claims.png) |
+
+![Statistics page](docs/screenshots/statistics.png)
 
 ## Tech stack
 

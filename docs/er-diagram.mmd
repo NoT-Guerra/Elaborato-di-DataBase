@@ -1,0 +1,139 @@
+erDiagram
+    utente {
+        int id_utente PK
+        varchar nome
+        varchar cognome
+        varchar email
+        varchar password
+        boolean stato_account
+    }
+    cliente {
+        int id_utente PK,FK
+    }
+    proprietario {
+        int id_utente PK,FK
+    }
+    indirizzo {
+        int id_indirizzo PK
+        varchar via
+        varchar cap
+        varchar citta
+        varchar provincia
+        varchar nazione
+        int id_utente FK
+    }
+    localita {
+        int id_localita PK
+        varchar citta
+        varchar provincia
+        varchar regione
+    }
+    inserzione {
+        int id_inserzione PK
+        text descrizione
+        decimal prezzo_giornaliero
+        int id_localita FK
+        int id_utente FK
+    }
+    categoria_veicolo {
+        int id_categoria PK
+        varchar nome_categoria
+    }
+    veicolo {
+        varchar targa PK
+        decimal peso
+        varchar marca
+        varchar modello
+        int anno_immatricolazione
+        varchar tipologia_carburante
+        decimal potenza
+        int id_inserzione FK
+        int id_categoria FK
+    }
+    accessorio {
+        int id_accessorio PK
+        text descrizione
+        varchar nome
+        int id_inserzione FK
+    }
+    accessori_inclusi {
+        int id_accessorio PK,FK
+    }
+    accessori_extra {
+        int id_accessorio PK,FK
+        decimal prezzo
+    }
+    periodo {
+        int id_periodo PK
+        date dataInizioPeriodo
+        date dataFinePeriodo
+    }
+    tariffario {
+        int id_tariffario PK
+        int id_periodo FK
+        decimal sconto
+    }
+    luogo {
+        int id_luogo PK
+        varchar nome
+        boolean tip_ritiro
+        boolean tip_deposito
+    }
+    noleggio {
+        int id_noleggio PK
+        date data_inizio
+        date data_fine
+        int id_periodo FK
+        int id_utente FK
+        int id_luogo FK
+        varchar targa FK
+    }
+    pagamento {
+        int id_pagamento PK
+        int id_noleggio FK
+        date data
+        decimal importo
+        varchar metodo_pagamento
+        varchar stato_pagamento
+    }
+    recensione {
+        int id_recensione PK
+        int voto
+        text commento
+        date data_recensione
+        int id_noleggio FK
+    }
+    sinistro {
+        int id_sinistro PK
+        date data
+        text descrizione
+        decimal costo
+        int id_noleggio FK
+    }
+    manutenzione {
+        int id_manutenzione PK
+        date data
+        varchar tipo
+        decimal costo
+        text descrizione
+        varchar targa FK
+    }
+    utente ||--o| cliente : "is a"
+    utente ||--o| proprietario : "is a"
+    utente ||--o{ indirizzo : "id_utente"
+    localita ||--o{ inserzione : "id_localita"
+    utente ||--o{ inserzione : "id_utente"
+    inserzione ||--o{ veicolo : "id_inserzione"
+    categoria_veicolo ||--o{ veicolo : "id_categoria"
+    inserzione ||--o{ accessorio : "id_inserzione"
+    accessorio ||--o| accessori_inclusi : "is a"
+    accessorio ||--o| accessori_extra : "is a"
+    periodo ||--o{ tariffario : "id_periodo"
+    periodo ||--o{ noleggio : "id_periodo"
+    utente ||--o{ noleggio : "id_utente"
+    luogo ||--o{ noleggio : "id_luogo"
+    veicolo ||--o{ noleggio : "targa"
+    noleggio ||--o{ pagamento : "id_noleggio"
+    noleggio ||--o{ recensione : "id_noleggio"
+    noleggio ||--o{ sinistro : "id_noleggio"
+    veicolo ||--o{ manutenzione : "targa"
