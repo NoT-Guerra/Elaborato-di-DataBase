@@ -18,8 +18,8 @@ SELECT
     v.modello, 
     v.anno_immatricolazione AS anno, 
     v.tipologia_carburante AS carburante
-FROM INSERZIONE i
-JOIN VEICOLO v ON i.id_inserzione = v.id_inserzione
+FROM inserzione i
+JOIN veicolo v ON i.id_inserzione = v.id_inserzione
 ORDER BY i.id_inserzione DESC
 LIMIT 5;
 

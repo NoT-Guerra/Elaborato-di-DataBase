@@ -1,5 +1,8 @@
 <?php
 require_once '../includes/db.php';
+require_once '../includes/functions.php';
+ensure_session();
+verify_csrf();
 
 $error = '';
 
@@ -26,7 +29,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $error = "La password deve contenere almeno 6 caratteri.";
     } else {
         // Controlla email duplicata
-        $stmt = $pdo->prepare("SELECT COUNT(*) FROM UTENTE WHERE email = ?");
+        $stmt = $pdo->prepare("SELECT COUNT(*) FROM utente WHERE email = ?");
         $stmt->execute([$email]);
         if ($stmt->fetchColumn() > 0) {
             $error = "Email già registrata.";
@@ -39,7 +42,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
             // Inserisci utente
             $password_hash = password_hash($password, PASSWORD_DEFAULT);
-            $stmtUt = $pdo->prepare("INSERT INTO UTENTE (nome, cognome, email, password, stato_account) VALUES (?, ?, ?, ?, 1)");
+            $stmtUt = $pdo->prepare("INSERT INTO utente (nome, cognome, email, password, stato_account) VALUES (?, ?, ?, ?, 1)");
             $stmtUt->execute([$nome, $cognome, $email, $password_hash]);
 
             // Ottieni id utente appena inserito
@@ -47,12 +50,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
             // Inserisci indirizzo se richiesto
             if ($aggiungi_indirizzo && $via && $cap && $citta && $provincia && $nazione) {
-                $stmtInd = $pdo->prepare("INSERT INTO INDIRIZZO (via, cap, citta, provincia, nazione, id_utente) VALUES (?, ?, ?, ?, ?, ?)");
+                $stmtInd = $pdo->prepare("INSERT INTO indirizzo (via, cap, citta, provincia, nazione, id_utente) VALUES (?, ?, ?, ?, ?, ?)");
                 $stmtInd->execute([$via, $cap, $citta, $provincia, $nazione, $id_utente]);
             }
 
-            // Inserisci record CLIENTE (ipotizzando che si registri sempre come cliente)
-            $stmtCl = $pdo->prepare("INSERT INTO CLIENTE (id_utente) VALUES (?)");
+            // Inserisci record cliente (ipotizzando che si registri sempre come cliente)
+            $stmtCl = $pdo->prepare("INSERT INTO cliente (id_utente) VALUES (?)");
             $stmtCl->execute([$id_utente]);
 
             $pdo->commit();
@@ -91,6 +94,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <?php endif; ?>
 
     <form method="POST">
+        <?= csrf_field() ?>
         <label>Nome:
             <input type="text" name="nome" value="<?= htmlspecialchars($_POST['nome'] ?? '') ?>" required>
         </label>

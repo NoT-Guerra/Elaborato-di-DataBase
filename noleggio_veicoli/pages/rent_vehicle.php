@@ -2,6 +2,7 @@
 require_once '../includes/db.php';
 require_once '../includes/functions.php';
 check_logged_in();
+verify_csrf();
 
 $inserzione_id = isset($_GET['inserzione_id']) ? (int)$_GET['inserzione_id'] : 0;
 if ($inserzione_id <= 0) {
@@ -300,6 +301,7 @@ $prezzo_giornaliero = isset($inserzione['prezzo_giornaliero']) ? (float)$inserzi
     <?php endif; ?>
 
     <form method="post" id="formNoleggio">
+        <?= csrf_field() ?>
     <label for="data_inizio">Data inizio noleggio:</label>
     <input type="date" id="data_inizio" name="data_inizio" required min="<?= date('Y-m-d') ?>" />
 

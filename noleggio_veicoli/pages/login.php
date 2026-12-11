@@ -1,6 +1,8 @@
 <?php
 require_once '../includes/db.php';
-session_start();
+require_once '../includes/functions.php';
+ensure_session();
+verify_csrf();
 
 $error = '';
 
@@ -13,12 +15,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     } elseif (!filter_var($email_input, FILTER_VALIDATE_EMAIL)) {
         $error = "Email non valida.";
     } else {
-        $stmt = $pdo->prepare("SELECT * FROM UTENTE WHERE email = ?");
+        $stmt = $pdo->prepare("SELECT * FROM utente WHERE email = ?");
         $stmt->execute([$email_input]);
         $user = $stmt->fetch();
 
         if ($user && password_verify($password_input, $user['password'])) {
             // Login OK: salva dati in sessione
+            session_regenerate_id(true);
+            unset($_SESSION['csrf_token']);
             $_SESSION['user_id'] = $user['id_utente'];
             $_SESSION['user_nome'] = $user['nome'];
             $_SESSION['user_cognome'] = $user['cognome'];
@@ -56,6 +60,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <?php endif; ?>
 
     <form method="POST">
+        <?= csrf_field() ?>
         <label>
             Email:
             <input type="email" name="email" required>

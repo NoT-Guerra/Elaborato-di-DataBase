@@ -6,7 +6,7 @@ check_logged_in();
 $utente_id = $_SESSION['user_id'];
 
 // Carica dati utente
-$stmt = $pdo->prepare("SELECT * FROM UTENTE WHERE id_utente = ?");
+$stmt = $pdo->prepare("SELECT * FROM utente WHERE id_utente = ?");
 $stmt->execute([$utente_id]);
 $utente = $stmt->fetch();
 
@@ -16,7 +16,7 @@ if (!$utente) {
 }
 
 // Carica indirizzi spedizione associati all'utente
-$stmt2 = $pdo->prepare("SELECT * FROM INDIRIZZO WHERE id_utente = ?");
+$stmt2 = $pdo->prepare("SELECT * FROM indirizzo WHERE id_utente = ?");
 $stmt2->execute([$utente_id]);
 $indirizzi = $stmt2->fetchAll(PDO::FETCH_ASSOC);
 ?>
@@ -110,6 +110,7 @@ $indirizzi = $stmt2->fetchAll(PDO::FETCH_ASSOC);
     <p><a class="button-link" href="add_shipping_address.php">Aggiungi indirizzo di spedizione</a></p>
     <p><a class="button-link" href="manage_sinistri.php">Gestisci Sinistri</a></p>
     <p><a class="button-link" href="storico_noleggi.php">Visualizza Storico Noleggi</a></p>
+    <p><a href="Manage_sinistri.php">Gestione sinistri</a></p>
     <p><a href="../index.php">&larr; Torna alla Home</a></p>
 </div>
 </body>
